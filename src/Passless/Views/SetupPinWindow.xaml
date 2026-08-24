@@ -1,0 +1,42 @@
+<Window x:Class="Passless.SetupPinWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Passless — Configurar PIN"
+        Height="360" Width="420"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Bem-vindo ao Passless"
+                   FontSize="22" FontWeight="Bold"
+                   Foreground="{StaticResource TextBrush}"/>
+
+        <TextBlock Grid.Row="1" Margin="0,8,0,16"
+                   TextWrapping="Wrap"
+                   Foreground="{StaticResource MutedBrush}"
+                   Text="Crie um PIN numérico (4 a 8 dígitos). Ele será necessário para liberar aplicativos bloqueados e alterar as configurações."/>
+
+        <TextBlock Grid.Row="2" Text="PIN" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <PasswordBox Grid.Row="3" x:Name="PinBox" MaxLength="8" PasswordChanged="Pin_Changed"/>
+
+        <TextBlock Grid.Row="4" Text="Confirmar PIN" FontWeight="SemiBold" Margin="0,12,0,4"/>
+        <PasswordBox Grid.Row="5" x:Name="ConfirmBox" MaxLength="8" VerticalAlignment="Top" PasswordChanged="Pin_Changed"/>
+
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}"
+                       VerticalAlignment="Center" Margin="0,0,16,0" TextWrapping="Wrap" MaxWidth="220"/>
+            <Button Content="Criar PIN" Style="{StaticResource PrimaryButton}"
+                    x:Name="CreateButton" IsEnabled="False" Click="Create_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

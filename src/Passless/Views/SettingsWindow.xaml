@@ -1,0 +1,86 @@
+<Window x:Class="Passless.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Passless — Configurações"
+        Height="560" Width="520"
+        WindowStartupLocation="CenterScreen"
+        MinHeight="480" MinWidth="460"
+        Background="{StaticResource BackgroundBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="Configurações" FontSize="22" FontWeight="Bold"
+                       Foreground="{StaticResource TextBrush}"/>
+            <TextBlock Text="Gerencie o PIN, a lista de apps bloqueados e o início automático."
+                       Foreground="{StaticResource MutedBrush}" Margin="0,4,0,20" TextWrapping="Wrap"/>
+
+            <!-- PIN -->
+            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Alterar PIN" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,12"/>
+                    <TextBlock Text="PIN atual" Margin="0,0,0,4"/>
+                    <PasswordBox x:Name="CurrentPinBox" MaxLength="8" Margin="0,0,0,8"/>
+                    <TextBlock Text="Novo PIN" Margin="0,0,0,4"/>
+                    <PasswordBox x:Name="NewPinBox" MaxLength="8" Margin="0,0,0,8"/>
+                    <TextBlock Text="Confirmar novo PIN" Margin="0,0,0,4"/>
+                    <PasswordBox x:Name="ConfirmNewPinBox" MaxLength="8" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Salvar PIN" Style="{StaticResource PrimaryButton}" Click="ChangePin_Click"/>
+                        <TextBlock x:Name="PinStatusText" VerticalAlignment="Center" Margin="12,0,0,0"
+                                   Foreground="{StaticResource MutedBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Apps bloqueados -->
+            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Aplicativos bloqueados" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,8"/>
+                    <TextBlock Text="Informe o nome do executável (ex.: chrome.exe) ou use Procurar."
+                               Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="ExeNameBox" Grid.Column="0" Margin="0,0,8,0"/>
+                        <Button Grid.Column="1" Content="Procurar..." Style="{StaticResource SecondaryButton}"
+                                Margin="0,0,8,0" Click="Browse_Click"/>
+                        <Button Grid.Column="2" Content="Adicionar" Style="{StaticResource PrimaryButton}"
+                                Click="AddApp_Click"/>
+                    </Grid>
+
+                    <ListBox x:Name="BlockedList" Height="160" Margin="0,12,0,8"
+                             BorderBrush="{StaticResource BorderBrush}"/>
+                    <Button Content="Remover selecionado" Style="{StaticResource SecondaryButton}"
+                            HorizontalAlignment="Left" Click="RemoveApp_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Opções -->
+            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Opções" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,12"/>
+
+                    <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,12"
+                               Text="Após digitar o PIN, o app fica liberado só enquanto estiver aberto. Ao fechar ou reiniciar o PC, a próxima abertura pedirá o PIN novamente."/>
+
+                    <CheckBox x:Name="StartupCheck" Content="Iniciar automaticamente com o Windows"
+                              Margin="0,0,0,12"/>
+
+                    <Button Content="Salvar opções" Style="{StaticResource PrimaryButton}"
+                            HorizontalAlignment="Left" Click="SaveOptions_Click"/>
+                    <TextBlock x:Name="OptionsStatusText" Margin="0,8,0,0"
+                               Foreground="{StaticResource MutedBrush}"/>
+                </StackPanel>
+            </Border>
+
+            <Button Content="Fechar" Style="{StaticResource SecondaryButton}"
+                    HorizontalAlignment="Right" Click="Close_Click"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
